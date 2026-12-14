@@ -1,5 +1,7 @@
 # mcp-adwhale
 
+**English** | [한국어](README.ko.md)
+
 Local MCP server for calling AdWhale dashboard APIs from an MCP client.
 
 Ask questions like "이번주 마이원픽 매체에서 가장 성적이 좋은 지면 알려줘" from Claude, Codex, or any MCP client and get AdWhale report data back. Runs over stdio.
