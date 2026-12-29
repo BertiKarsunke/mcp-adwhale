@@ -4,7 +4,7 @@
 
 Local MCP server for calling AdWhale dashboard APIs from an MCP client.
 
-Ask questions like "이번주 마이원픽 매체에서 가장 성적이 좋은 지면 알려줘" from Claude, Codex, or any MCP client and get AdWhale report data back. Runs over stdio.
+Ask questions like "이번주 내 프로젝트 매체에서 가장 성적이 좋은 지면 알려줘" from Claude, Codex, or any MCP client and get AdWhale report data back. Runs over stdio.
 
 ## Requirements
 
@@ -149,9 +149,9 @@ With this config, call `adwhale_login` with `{}` to create the session. The pass
 - `adwhale_session_status`: reports sanitized in-memory session state.
 - `adwhale_find_reports`: calls the report endpoint with filters.
 - `adwhale_report_overview`: mirrors the AdWhale report page with totals, daily trend rows, and top APP/WEB, NETWORK, PLACEMENT, COUNTRY rankings. Defaults to the UI's "최근7일" range.
-- `adwhale_media_report`: resolves media options by keyword and returns a summarized media report. Defaults support "이번주 마이원픽 매체 데이터".
-- `adwhale_best_placement`: resolves media options by keyword, fetches a placement report, and returns the best placement plus a ready-to-read answer. Defaults support "이번주 마이원픽 매체에서 가장 성적이 좋은 지면 알려줘".
-- `adwhale_best_network`: resolves media options by keyword, fetches a network report, and returns the best network plus a ready-to-read answer. Defaults support "이번주 마이원픽 매체에서 가장 성적이 좋은 네트워크 알려줘".
+- `adwhale_media_report`: resolves media options by keyword and returns a summarized media report. Example prompt: "이번주 내 프로젝트 매체 데이터".
+- `adwhale_best_placement`: resolves media options by keyword, fetches a placement report, and returns the best placement plus a ready-to-read answer. Example prompt: "이번주 내 프로젝트 매체에서 가장 성적이 좋은 지면 알려줘".
+- `adwhale_best_network`: resolves media options by keyword, fetches a network report, and returns the best network plus a ready-to-read answer. Example prompt: "이번주 내 프로젝트 매체에서 가장 성적이 좋은 네트워크 알려줘".
 - `adwhale_select_options`: calls common select-list endpoints.
 - `adwhale_api_request`: escape hatch for any dashboard API endpoint.
 
@@ -159,7 +159,7 @@ Media report example:
 
 ```json
 {
-  "keyword": "마이원픽",
+  "keyword": "내 프로젝트",
   "dateRange": "this_week"
 }
 ```
@@ -178,7 +178,7 @@ Best placement example:
 {}
 ```
 
-This defaults to `keyword=마이원픽`, `dateRange=this_week`, and `metric=krwRevenue`. You can change the ranking metric with `metric`, for example `krwEcpm`, `ctr`, `impression`, `click`, or `request`.
+Pass your project name as `keyword` (shown as `내 프로젝트` in the example above); `dateRange` defaults to `this_week` and `metric` to `krwRevenue`. You can change the ranking metric with `metric`, for example `krwEcpm`, `ctr`, `impression`, `click`, or `request`.
 
 Best network example:
 

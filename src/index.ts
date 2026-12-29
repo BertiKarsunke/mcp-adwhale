@@ -128,9 +128,9 @@ server.registerTool(
   {
     title: "Find AdWhale Media Report",
     description:
-      "Resolve media options by keyword and return a summarized APP/WEB report. Useful for prompts like '이번주 마이원픽 매체 데이터 알려줘'.",
+      "Resolve media options by keyword and return a summarized APP/WEB report. Useful for prompts like '이번주 내 프로젝트 매체 데이터 알려줘'.",
     inputSchema: {
-      keyword: z.string().min(1).default("마이원픽").describe("Media label keyword to search."),
+      keyword: z.string().min(1).describe("Media label keyword to search, for example the name of your project."),
       dateRange: dateRangeSchema.default("this_week"),
       reportDateFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
       reportDateTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
@@ -257,9 +257,9 @@ server.registerTool(
   {
     title: "Find Best AdWhale Placement",
     description:
-      "Find the best-performing placement for a media keyword. Defaults support prompts like '이번주 마이원픽 매체에서 가장 성적이 좋은 지면 알려줘'.",
+      "Find the best-performing placement for a media keyword. Useful for prompts like '이번주 내 프로젝트 매체에서 가장 성적이 좋은 지면 알려줘'.",
     inputSchema: {
-      keyword: z.string().min(1).default("마이원픽").describe("Media label keyword to search."),
+      keyword: z.string().min(1).describe("Media label keyword to search, for example the name of your project."),
       dateRange: dateRangeSchema.default("this_week"),
       reportDateFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
       reportDateTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
@@ -320,9 +320,9 @@ server.registerTool(
   {
     title: "Find Best AdWhale Network",
     description:
-      "Find the best-performing network for a media keyword. Defaults support prompts like '이번주 마이원픽 매체에서 가장 성적이 좋은 네트워크 알려줘'.",
+      "Find the best-performing network for a media keyword. Useful for prompts like '이번주 내 프로젝트 매체에서 가장 성적이 좋은 네트워크 알려줘'.",
     inputSchema: {
-      keyword: z.string().min(1).default("마이원픽").describe("Media label keyword to search."),
+      keyword: z.string().min(1).describe("Media label keyword to search, for example the name of your project."),
       dateRange: dateRangeSchema.default("this_week"),
       reportDateFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
       reportDateTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),

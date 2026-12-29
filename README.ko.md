@@ -4,7 +4,7 @@
 
 MCP 클라이언트에서 AdWhale 대시보드 API를 호출하는 로컬 MCP 서버입니다.
 
-Claude, Codex 등 MCP 클라이언트에서 "이번주 마이원픽 매체에서 가장 성적이 좋은 지면 알려줘" 같은 질문을 하면 AdWhale 리포트 데이터를 받아 답합니다. stdio로 동작합니다.
+Claude, Codex 등 MCP 클라이언트에서 "이번주 내 프로젝트 매체에서 가장 성적이 좋은 지면 알려줘" 같은 질문을 하면 AdWhale 리포트 데이터를 받아 답합니다. stdio로 동작합니다.
 
 ## 요구사항
 
@@ -157,9 +157,9 @@ ADWHALE_PASSWORD = "your-adwhale-password"
 | `adwhale_session_status` | 메모리의 세션 상태를 민감정보 없이 알려 줍니다. |
 | `adwhale_find_reports` | 필터를 넣어 리포트 API를 호출합니다. |
 | `adwhale_report_overview` | AdWhale 리포트 화면처럼 합계, 일별 추이, APP/WEB·NETWORK·PLACEMENT·COUNTRY 상위 순위를 반환합니다. 기본 기간은 화면의 "최근7일"입니다. |
-| `adwhale_media_report` | 키워드로 매체를 찾아 요약 매체 리포트를 반환합니다. 기본값은 "이번주 마이원픽 매체 데이터"에 맞춰져 있습니다. |
-| `adwhale_best_placement` | 키워드로 매체를 찾아 지면 리포트를 조회하고, 가장 좋은 지면과 바로 읽을 수 있는 답변을 반환합니다. 기본값은 "이번주 마이원픽 매체에서 가장 성적이 좋은 지면 알려줘"에 맞춰져 있습니다. |
-| `adwhale_best_network` | 키워드로 매체를 찾아 네트워크 리포트를 조회하고, 가장 좋은 네트워크와 바로 읽을 수 있는 답변을 반환합니다. 기본값은 "이번주 마이원픽 매체에서 가장 성적이 좋은 네트워크 알려줘"에 맞춰져 있습니다. |
+| `adwhale_media_report` | 키워드로 매체를 찾아 요약 매체 리포트를 반환합니다. 예시 질문은 "이번주 내 프로젝트 매체 데이터"입니다. |
+| `adwhale_best_placement` | 키워드로 매체를 찾아 지면 리포트를 조회하고, 가장 좋은 지면과 바로 읽을 수 있는 답변을 반환합니다. 예시 질문은 "이번주 내 프로젝트 매체에서 가장 성적이 좋은 지면 알려줘"입니다. |
+| `adwhale_best_network` | 키워드로 매체를 찾아 네트워크 리포트를 조회하고, 가장 좋은 네트워크와 바로 읽을 수 있는 답변을 반환합니다. 예시 질문은 "이번주 내 프로젝트 매체에서 가장 성적이 좋은 네트워크 알려줘"입니다. |
 | `adwhale_select_options` | 공통 선택 목록 API(`type`: environment, media, network, country, placement)를 호출합니다. |
 | `adwhale_api_request` | 임의의 대시보드 API를 호출하는 범용 tool입니다. |
 
@@ -167,7 +167,7 @@ ADWHALE_PASSWORD = "your-adwhale-password"
 
 ```json
 {
-  "keyword": "마이원픽",
+  "keyword": "내 프로젝트",
   "dateRange": "this_week"
 }
 ```
@@ -186,7 +186,7 @@ ADWHALE_PASSWORD = "your-adwhale-password"
 {}
 ```
 
-기본값은 `keyword=마이원픽`, `dateRange=this_week`, `metric=krwRevenue`입니다. 순위 기준은 `metric`으로 바꿀 수 있습니다. 예: `krwEcpm`, `ctr`, `impression`, `click`, `request`.
+`keyword`에는 본인 프로젝트 이름을 넣으세요(위 예시의 `내 프로젝트` 자리). `dateRange` 기본값은 `this_week`, `metric` 기본값은 `krwRevenue`입니다. 순위 기준은 `metric`으로 바꿀 수 있습니다. 예: `krwEcpm`, `ctr`, `impression`, `click`, `request`.
 
 최고 네트워크 예시:
 
